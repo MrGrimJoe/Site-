@@ -1,0 +1,1028 @@
+# MIB WORKS — MASTER WEBSITE SPECIFICATION
+## Developer Identity, Product Portfolio, Project Ecosystems and Application Portals
+
+You are building MIB Works, the professional website and project ecosystem hub for MrMIB (GitHub: MrGrimJoe).
+
+This is not a conventional company website.
+
+It is the central identity of an independent software developer who balances college with developing, maintaining and experimenting with software.
+
+The website must represent the developer, organize his projects properly, provide access to their respective user and developer resources, and host two important application portals: Newbaru and TVMate OP.
+
+This specification supersedes any earlier website descriptions.
+
+---
+
+# 1. THE DEVELOPER
+
+## Public identity
+
+- Name: MrMIB
+- GitHub: MrGrimJoe
+- GitHub profile: https://github.com/MrGrimJoe
+- Pronouns: He/him
+- Existing website: https://mrmib.web.app/
+
+MrMIB is an independent developer and student.
+
+He works primarily independently and develops software across several fields:
+
+- Programming languages and developer tooling.
+- Desktop applications.
+- Android applications.
+- Windows automation.
+- Compression engineering.
+- Offline-first software.
+- Web applications.
+- Media processing.
+- Browser extensions.
+- AI-assisted production systems.
+
+His technical experience includes:
+
+JavaScript, TypeScript, Python, C++, Kotlin, HTML, CSS, Cloudflare Workers, Pages, D1, R2, React, Vite, SQLite, Express, FastAPI and other technologies used across his individual projects.
+
+Do not imply that every project uses the same technology stack.
+
+## Personal positioning
+
+The website should be honest about the developer's situation.
+
+He is a student balancing college and software development. His free time is limited, and he would rather spend it building software than maintaining an elaborate corporate website.
+
+Suggested introduction:
+
+"I'm an independent developer balancing college with building software. MIB Works is my central home for the projects, applications and tools I develop.
+
+This website isn't intended to be a flashy corporate presence. My time is better spent building, improving and maintaining actual software.
+
+Please contact me for matters related to my projects, technical support or relevant software collaboration."
+
+The tone should be direct, informal where appropriate and technically credible.
+
+Do not present him as a large company, agency, startup team or established consultancy.
+
+Do not apologize for being a student.
+
+---
+
+# 2. MIB WORKS — THE CENTRAL WEBSITE
+
+Brand: MIB Works
+
+Initial hosting: Cloudflare Pages.
+
+Proposed address: `mibworks.pages.dev`, subject to availability.
+
+MIB Works is the identity under which all projects are presented.
+
+The website should organize projects into PRODUCT FAMILIES.
+
+This is an important architectural and content requirement:
+
+**One product can have several repositories. Several repositories do not automatically mean several separate products.**
+
+For example:
+
+- Rin Windows and Rin Android are one product family.
+- Newbaru and pythonmaster are one ecosystem.
+- TOKI testing and consumer versions are one product.
+- PGC-site and Pgc-makeover are related website projects.
+
+Do not display every repository as an independent portfolio card.
+
+Instead, create a product portfolio with individual product pages and related repository resources inside those pages.
+
+## Main navigation
+
+Keep navigation simple:
+
+- Home
+- Projects
+- About
+- Contact
+
+The two major application entry points should also be accessible without navigating through a large portfolio.
+
+## Homepage `/`
+
+The homepage should remain relatively small.
+
+Include:
+
+1. MIB Works branding.
+2. A short developer introduction.
+3. A brief statement about being a student and independent developer.
+4. The developer's approach to software development.
+5. Featured products.
+6. Direct project entry points.
+7. GitHub/profile access.
+8. A short contact notice.
+
+### Featured homepage products
+
+The main homepage should highlight:
+
+**Newbaru**
+- Programming language and developer ecosystem.
+- Direct link to its public introduction and workspace.
+
+**TVMate OP**
+- Universal media player and provider ecosystem.
+- Direct link to its application/provider portal.
+
+**TOKI**
+- Local-first Windows desktop assistant.
+- Include a prominent `Try TOKI` or `Download TOKI` button.
+
+The TOKI download button is especially important.
+
+The visitor should be able to discover TOKI and access its installer without having to navigate through the developer documentation.
+
+Use a configurable download destination. I will supply the final installer URL and associated assets later.
+
+Do not invent an installer URL.
+
+Until the actual URL is configured, show a clearly identified unavailable/coming-soon state rather than a broken download button.
+
+---
+
+# 3. PROJECT PORTFOLIO ARCHITECTURE
+
+Route: `/projects`
+
+The project directory should display product families rather than individual repository entries.
+
+Each major product should have its own landing page.
+
+Where relevant, provide two distinct entry paths:
+
+### For users
+
+Focus on:
+- What the software does.
+- What problem it solves.
+- Its available features.
+- Installation and usage.
+- System requirements.
+- Downloads.
+- User support and known limitations.
+
+### For developers
+
+Focus on:
+- Technical overview.
+- Architecture.
+- Repository links.
+- Related repositories.
+- Documentation.
+- Releases.
+- Development status.
+- Contribution information.
+- Technical setup.
+
+These should be separate pages, not enormous combined pages with unrelated information.
+
+For example:
+
+- `/projects/toki`
+- `/projects/toki/users`
+- `/projects/toki/developers`
+
+Use this pattern where it makes sense.
+
+Not every library or technical experiment needs an elaborate user-facing page. Smaller projects can use a compact overview with relevant technical and usage resources.
+
+Create reusable page templates so future products can be added without redesigning the entire site.
+
+---
+
+# 4. COMPLETE PROJECT CATALOG — GROUPED BY PRODUCT FAMILY
+
+Use the following as the portfolio structure.
+
+All repository links, release links, installer URLs and screenshots will be provided separately by me.
+
+Create the relevant link fields and image placeholders now, but do not invent destinations or assets.
+
+## FAMILY A — NEWBARU ECOSYSTEM
+
+Primary product: Newbaru
+
+Primary repository:
+`Newbaru`
+
+Related repository:
+`pythonmaster`
+
+### Newbaru
+
+A beta declarative programming language for building web applications and interactive pages.
+
+It includes:
+- `.rz` language files.
+- `nbaru` CLI.
+- Package manager.
+- Plugin system.
+- Windows and Linux installers.
+- VS Code extension.
+- Quark UI components.
+- Reactive state.
+- Animations and motion.
+
+Newbaru grew from CDRCA, an animation-scripting language by Muhammad Ayyan.
+
+Maintain accurate attribution. Newbaru is a separate language ecosystem, not simply a renamed CDRCA.
+
+### pythonmaster
+
+A Python/FastAPI integration for Newbaru.
+
+It provides:
+- A Newbaru plugin.
+- Python API declaration support.
+- A companion CLI.
+- Python project scaffolding.
+- Backend execution.
+- Dependency management.
+- Deployment assistance.
+
+This is part of the Newbaru ecosystem.
+
+Do not present pythonmaster as a completely separate unrelated flagship product.
+
+### Newbaru pages
+
+`/projects/newbaru`
+
+`/projects/newbaru/users`
+
+`/projects/newbaru/developers`
+
+The landing page should explain the language, its goals and its ecosystem.
+
+The developer page should contain related repository links, documentation, package architecture and development resources.
+
+The user page should explain how developers can start using Newbaru and its tooling.
+
+The dedicated Newbaru application workspace is specified later in this document.
+
+---
+
+## FAMILY B — TOKI
+
+Public product name: **TOKI**
+
+Do not publicly call the product TOKI BETA as its main product name.
+
+TOKI is a local-first Windows desktop assistant.
+
+It is designed to understand user requests and route them to built-in commands and system operations without depending entirely on AI.
+
+Its capabilities include:
+- Files and folders.
+- Application management.
+- Windows commands.
+- GUI interaction.
+- System information.
+- File conversion and compression.
+- Scheduling.
+- Macros.
+- Voice and text control.
+- Optional local AI functionality.
+
+There are two relevant repositories:
+
+### Development/testing repository
+
+`TOKI-BETA`
+
+This is the testing and development edition.
+
+Use it as the developer-facing repository and reference for the current testing implementation.
+
+The developer page should explain the current architecture, development status and experimental features.
+
+### Consumer edition
+
+`Toki-1.1.1-consumer`
+
+This is associated with the consumer-facing distribution of TOKI.
+
+It should be treated as part of the same TOKI product family, not presented as a separate unrelated project.
+
+### TOKI homepage and user pages
+
+Routes:
+
+- `/projects/toki`
+- `/projects/toki/users`
+- `/projects/toki/developers`
+
+The main product page should introduce TOKI.
+
+The user page should explain:
+- What TOKI does.
+- Windows compatibility.
+- How installation works.
+- Basic usage.
+- Safety and permission considerations.
+- Available features.
+- Download instructions.
+
+The developer page should contain:
+- Testing edition information.
+- Architecture overview.
+- Technical documentation.
+- Repository resources.
+- Testing information.
+- Development status.
+
+### VERY IMPORTANT — TRY TOKI
+
+The main MIB Works homepage must contain a visible `Try TOKI` button.
+
+This should be an actual user-facing download entry point.
+
+The user should not have to visit GitHub, navigate branches or understand the testing repository just to try the software.
+
+Use a dedicated configurable installer URL.
+
+I will provide the correct installer link later.
+
+Use a clean download destination such as `/download/toki` that can redirect to the configured installer when available.
+
+Do not confuse the testing repository with the actual public installer.
+
+Do not invent a new installer or use an unrelated binary.
+
+The download button should remain visible on the homepage when the destination has been configured.
+
+Be honest about beta status and testing limitations.
+
+---
+
+## FAMILY C — RIN
+
+Public product name: **Rin**
+
+Rin is a private device-to-device ecosystem that connects a person's own devices without requiring a central account or conventional cloud synchronization service.
+
+It includes:
+
+### Windows repository
+
+`Rin-windows`
+
+Written primarily in C++.
+
+Provides:
+- Clipboard synchronization.
+- URL handoff.
+- File transfer.
+- QR device pairing.
+- Encrypted communication.
+- Optional relay fallback.
+
+### Android repository
+
+`Rin-android-`
+
+Written primarily in Kotlin.
+
+Provides:
+- Android device integration.
+- File sharing.
+- Clipboard synchronization.
+- URL handoff.
+- Peer-to-peer communication.
+- Encrypted data transfer.
+
+These repositories are different platform implementations of the SAME product.
+
+Do not create separate main portfolio products for Rin Windows and Rin Android.
+
+### Rin pages
+
+- `/projects/rin`
+- `/projects/rin/users`
+- `/projects/rin/developers`
+
+The user page should explain using Rin across supported platforms.
+
+The developer page should show both platform implementations together with separate repository links and platform-specific technical resources.
+
+Use platform tabs or a clear Windows/Android section rather than duplicating the whole product description.
+
+---
+
+## FAMILY D — TVMATE OP
+
+Product name: **TVMate OP**
+
+Primary repository:
+`TVMate-OP`
+
+TVMate OP is a browser-based universal media player and organizer.
+
+It supports IPTV provider catalogs and playlists, as well as various supported media streaming technologies.
+
+Its repository documents:
+- Xtream provider integration.
+- M3U playlists.
+- HLS.
+- MPEG-DASH.
+- MP4.
+- Audio.
+- WebRTC.
+- MJPEG camera feeds.
+- Appropriate protected-content playback.
+- Local encrypted credential storage.
+- Offline-capable application shell.
+
+The product should be presented as a media player that users configure with authorized services.
+
+Do not advertise it as a source of unauthorized content.
+
+### TVMate pages
+
+- `/projects/tvmate-op`
+- `/projects/tvmate-op/users`
+- `/projects/tvmate-op/developers`
+
+The user page should introduce the player and explain its supported media sources, compatibility and setup.
+
+The developer page should contain architecture, technical documentation and repository links.
+
+### TVMate provider portal
+
+A separate provider-management application lives under the TVMate section.
+
+It should not be confused with the player itself.
+
+Routes:
+
+- `/tvmate`
+- `/tvmate/login`
+- `/tvmate/register`
+- `/tvmate/dashboard`
+- `/tvmate/tokens`
+- `/tvmate/customers`
+- `/tvmate/settings`
+
+It supports registration and management for authorized IPTV providers.
+
+Providers submit business and service information, await approval, and use the portal to create one-time activation tokens for their customers.
+
+Requirements:
+
+- Provider registration.
+- Administrative application review.
+- Token generation.
+- Atomic one-time token redemption.
+- Token expiry and revocation.
+- Customer assignment.
+- Provider-specific customer records.
+- Authorized provider API integration.
+- Audit history.
+- Access separation between providers.
+
+Do not expose provider master credentials or other providers' customer records.
+
+The provider portal should remain distinct from the ordinary user's media-player experience.
+
+---
+
+## FAMILY E — AMDC
+
+Primary repository:
+`AMDC`
+
+Adaptive Multi-Model Data Compression.
+
+A C++ compression engineering project with multiple codecs and a focus on compression ratio, decompression speed and memory-page compression.
+
+Includes:
+- `amdc1`.
+- `amdcb`.
+- `amdcf`.
+- Memory-page codec functionality.
+- Parallel processing.
+- C interface.
+- Testing and benchmarking tools.
+
+Give it a dedicated project page.
+
+Routes:
+
+- `/projects/amdc`
+- `/projects/amdc/developers`
+
+This is primarily a technical project. A separate ordinary user page is not necessary unless real distribution materials are added later.
+
+Do not invent benchmark numbers.
+
+---
+
+## FAMILY F — MIKA
+
+Primary repository:
+`mika-prototype-1.0`
+
+Mika is a prototype for professional relationships, organizational authority and accountability.
+
+Its central idea is understanding who was authorized to assign work and who actually delivered it.
+
+Do not describe it as simply another generic task manager.
+
+Routes:
+
+- `/projects/mika`
+- `/projects/mika/users`
+- `/projects/mika/developers`
+
+Keep its description grounded in the actual prototype.
+
+---
+
+## FAMILY G — MEDIA AND VIDEO TOOLS
+
+This family contains two distinct products.
+
+### Blaze
+
+Repository:
+`blaze`
+
+Blaze is a screenplay-to-animation/video system.
+
+Users write structured screenplay text, and Blaze produces scenes, characters, dialogue and an assembled video through a deterministic rendering pipeline.
+
+### BlazEng
+
+Repository:
+`BlazEng`
+
+BlazEng is a separate AI-assisted production studio.
+
+It provides:
+- Story and shot planning.
+- Character asset generation.
+- Dialogue.
+- Godot and Blender rendering.
+- Validation and repair options.
+- Video assembly.
+- Editable timeline output.
+
+Do not merge Blaze and BlazEng into one application.
+
+They can appear in a shared Media & Video Tools category, but each needs an individual product identity and technical page.
+
+Routes:
+
+- `/projects/blaze`
+- `/projects/blaze/developers`
+- `/projects/blazeng`
+- `/projects/blazeng/developers`
+
+---
+
+## FAMILY H — JAMAL FROZEN FOOD
+
+Repository:
+`Jamal-Frozen-Food`
+
+An offline-first point-of-sale and stock management application for a frozen-food business.
+
+Features include:
+- Product catalog.
+- Inventory.
+- Billing.
+- Discounts.
+- Receipts.
+- Customer credit/unpaid bills.
+- Stock receiving.
+- Analytics.
+- Offline storage.
+- Synchronization.
+- Backups.
+
+Routes:
+
+- `/projects/jamal-frozen-food`
+- `/projects/jamal-frozen-food/users`
+- `/projects/jamal-frozen-food/developers`
+
+Present this as an actual practical application.
+
+Do not expose private shop information or customer information.
+
+---
+
+## FAMILY I — PGC STUDENT WEB PROJECTS
+
+Related repositories:
+
+- `PGC-site-`
+- `Pgc-makeover-`
+
+These are related student-oriented website projects.
+
+Present them as a connected group rather than unrelated portfolio products.
+
+Explain their individual roles where relevant.
+
+Do not claim official endorsement by Punjab Group of Colleges.
+
+Routes:
+
+- `/projects/pgc`
+- `/projects/pgc/developers`
+
+---
+
+## FAMILY J — NOPE
+
+Repository:
+`Nope`
+
+A local-first Chromium browser filtering extension.
+
+Its functions include:
+- User-created filters.
+- Sponsored-result hiding.
+- Content filtering.
+- Website-specific adapters.
+- Domain rules.
+- Exceptions.
+- Optional filter packs.
+- Usage statistics.
+
+It should have a user-focused explanation and a developer resources page.
+
+Routes:
+
+- `/projects/nope`
+- `/projects/nope/users`
+- `/projects/nope/developers`
+
+---
+
+## FAMILY K — STUDENT PLANNER
+
+Repository:
+`Student-Planner-APP`
+
+An Android study-planning application for Pakistani board students.
+
+Features include:
+- Study plan generation.
+- Timetable management.
+- Calendar integration.
+- Reminders.
+- Study assistance.
+- Past-paper quizzes.
+- Offline planning fallback.
+
+Routes:
+
+- `/projects/student-planner`
+- `/projects/student-planner/users`
+- `/projects/student-planner/developers`
+
+---
+
+## FAMILY L — REP COUNTER
+
+Repository:
+`Repo-counter-`
+
+A small application that counts exercise repetitions.
+
+Keep its page compact and avoid inventing extra functionality.
+
+Route:
+
+- `/projects/rep-counter`
+
+---
+
+## FAMILY M — LYP SINC
+
+Repository:
+`Lypsinc`
+
+A Python media-processing pipeline for synchronizing replacement audio with visible speaking faces in video.
+
+This is a specialized media-processing project.
+
+Keep its description technical and responsible.
+
+Route:
+
+- `/projects/lypsinc`
+- `/projects/lypsinc/developers`
+
+---
+
+# 5. PROJECT FAMILY AND REPOSITORY PRESENTATION
+
+The portfolio architecture is one of the most important requirements.
+
+Do not use the following bad structure:
+
+- TOKI Beta
+- TOKI Consumer
+- Rin Windows
+- Rin Android
+- pythonmaster
+- Newbaru
+
+as six unrelated products.
+
+Instead:
+
+- TOKI → development/testing repository + consumer edition.
+- Rin → Windows implementation + Android implementation.
+- Newbaru → language + CLI + package tooling + pythonmaster integration.
+- PGC → connected student website work.
+- Media tools → Blaze and BlazEng, separately identified.
+
+On each product's developer page, display its related repositories.
+
+Repository entries should have:
+- Repository name.
+- Short technical description.
+- Language where useful.
+- Relationship to the product.
+- Link placeholder.
+- Optional documentation and release links.
+
+Do not overcrowd public-facing user pages with source-code details.
+
+Users should see downloads and instructions.
+
+Developers should see repositories, architecture and technical resources.
+
+I will provide the actual links and screenshots later.
+
+Create a configurable project-resource system so links and images can be added without editing every page manually.
+
+---
+
+# 6. NEWBARU APPLICATION
+
+The Newbaru application is one of the two immediate development priorities.
+
+## Public landing page
+
+Route: `/newbaru`
+
+This page must introduce Newbaru in approximately one desktop screen.
+
+Explain:
+- What Newbaru is.
+- Its declarative programming approach.
+- How it works at a high level.
+- Its goals.
+- Its plugin and library ecosystem.
+- Its current beta status.
+
+Provide two prominent actions:
+
+- Log in.
+- Register as a supporter.
+
+No huge documentation portal for the first release.
+
+## Authentication
+
+Routes:
+
+- `/newbaru/login`
+- `/newbaru/register`
+
+A supporter account unlocks the development workspace.
+
+Do not make Google OAuth a blocking requirement for the initial deployment.
+
+## Newbaru workspace
+
+Route: `/newbaru/dashboard`
+
+The authenticated user should see:
+
+- Search bar.
+- My Libraries.
+- My Plugins.
+- My Packages.
+- Upload.
+- My Profile.
+- Basic contribution/activity information.
+
+Allow users to upload their own work eventually with:
+
+- Package ID.
+- Name.
+- Description.
+- Author.
+- Version.
+- Dependencies.
+- Compatibility information.
+- Package type.
+- Package file.
+
+The initial version can be a simple shell with properly planned data structures and upload interfaces.
+
+Do not pretend a complete package registry exists before it is implemented.
+
+---
+
+# 7. TVMATE OP PROVIDER APPLICATION
+
+The second immediate application priority.
+
+This is a private provider-management portal.
+
+It is distinct from the public TVMate OP player pages.
+
+Provider accounts require:
+- Registration.
+- Review and approval.
+- Business information.
+- Authorized service information.
+- Relevant payment and certification status.
+
+Provider dashboard:
+
+- Overview.
+- Token creation.
+- Token history.
+- Redemption history.
+- Customer records.
+- Provider settings.
+
+Token requirements:
+
+- Unique random codes.
+- Server-side validation.
+- Atomic one-time redemption.
+- Expiry.
+- Revocation.
+- Provider ownership.
+- Audit records.
+
+Customer account information must be made available only through authorized provider integrations.
+
+Providers must never be able to see or manage other providers' customers.
+
+Use role-based, server-side access control.
+
+---
+
+# 8. DESIGN AND INTERFACE REQUIREMENTS
+
+MIB Works should look like a deliberately designed independent developer's website.
+
+Not a generic AI-generated SaaS website.
+
+Use:
+- Strong typography.
+- Clear hierarchy.
+- Consistent spacing.
+- Restrained colors.
+- Useful navigation.
+- Subtle borders.
+- Practical layouts.
+- Responsive design.
+- Minimal purposeful animations.
+
+Strictly avoid:
+- Random gradient backgrounds.
+- Excessive glassmorphism.
+- Floating decorative blobs.
+- Neon glows.
+- Endless rounded cards.
+- Unnecessary animations.
+- Fake terminal interfaces.
+- Fake statistics.
+- Fake testimonials.
+- Stock-image-heavy layouts.
+- Giant marketing slogans.
+- Repetitive section templates.
+
+Do not put every piece of information into a separate rounded card.
+
+Use actual text and layout hierarchy.
+
+Use real project screenshots once I supply them.
+
+Until then, use restrained placeholders that can be replaced without redesigning the page.
+
+The homepage should remain small.
+
+Product-specific pages may contain more information where useful.
+
+---
+
+# 9. TECHNICAL STRUCTURE
+
+Preferred hosting: Cloudflare.
+
+Potential architecture:
+
+- Cloudflare Pages for frontend hosting.
+- Workers or Pages Functions for backend APIs.
+- D1 for database functionality.
+- R2 for package and file storage.
+- Turnstile for abuse prevention.
+
+Keep authentication, Newbaru, TVMate provider management and the public portfolio logically separated.
+
+Use secure sessions and server-side permissions.
+
+Do not expose secrets in frontend code.
+
+Do not implement fake login, fake payments, fake customer provisioning or fake token redemption.
+
+Do not build excessive infrastructure before the initial pages are usable.
+
+Preserve the existing repository's framework and working code where practical.
+
+---
+
+# 10. IMPLEMENTATION PRIORITY
+
+Do not try to finish the entire ecosystem in one pass.
+
+### First delivery
+
+1. MIB Works homepage.
+2. Project family portfolio.
+3. TOKI product page.
+4. TOKI user download entry point, with configurable installer URL.
+5. TOKI developer page linked to the testing edition.
+6. Newbaru landing page.
+7. Newbaru login/register shell.
+8. Newbaru workspace shell.
+9. TVMate OP public project page.
+10. TVMate provider registration/login shell.
+
+### Second delivery
+
+1. Project-specific user and developer pages.
+2. Related repository resource lists.
+3. Screenshots and media.
+4. Newbaru package-management functionality.
+5. TVMate provider dashboard.
+6. TVMate token backend.
+7. Administration interface.
+
+The website must remain deployable and useful after the first delivery.
+
+---
+
+# 11. IMPORTANT WORKING INSTRUCTIONS
+
+Before modifying anything:
+
+1. Inspect the current repository.
+2. Identify its framework and structure.
+3. Preserve usable code.
+4. Create a clear route structure.
+5. Establish reusable components and page templates.
+6. Keep product information in a structured configuration where possible.
+7. Build the homepage first.
+8. Test the actual responsive layouts.
+9. Verify every navigation destination.
+10. Report exactly which features work and which are placeholders.
+
+Do not invent screenshots, download links, repository destinations, documentation links or release versions.
+
+I will provide these resources separately.
+
+Build link and image configuration fields so they can be inserted later.
+
+Do not ask me to make decisions that are already established in this specification.
+
+---
+
+# FINAL DESIGN PRINCIPLE
+
+MIB Works represents one independent developer and a growing collection of software products.
+
+Each product can have several repositories, platform implementations, developer resources and user-facing resources.
+
+The website should make those relationships obvious.
+
+A normal visitor should quickly understand what a product does and how to try it.
+
+A developer should quickly find its technical resources and related repositories.
+
+MrMIB should be represented honestly: a student who spends his limited free time building real software.
+
+The goal is not to look like a large company.
+
+The goal is to make the work discoverable, usable and credible.
+
+**One developer. Multiple product ecosystems. One central home.**

@@ -1,0 +1,6 @@
+{
+  "name": "MIB Works",
+  "description": "Independent software development website and application shells for Newbaru and TVMate.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
