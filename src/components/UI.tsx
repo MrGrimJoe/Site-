@@ -236,7 +236,9 @@ export function DataTableFrame({
   emptyTitle,
   emptyDescription,
   emptyAction,
+  rows,
 }: {
+  rows?: Array<{ key: string; cells: Record<string, ReactNode> }>;
   columns: Array<{ key: string; label: string; align?: 'left' | 'right' }>;
   emptyTitle: string;
   emptyDescription: string;
@@ -260,6 +262,20 @@ export function DataTableFrame({
           </tr>
         </thead>
         <tbody>
+          {rows && rows.length > 0 ? (
+            rows.map((row) => (
+              <tr key={row.key} className="border-b border-border last:border-b-0">
+                {columns.map((col) => (
+                  <td
+                    key={col.key}
+                    className={`px-4 py-2.5 text-[13px] text-ink align-middle ${col.align === 'right' ? 'text-right' : 'text-left'}`}
+                  >
+                    {row.cells[col.key] ?? '—'}
+                  </td>
+                ))}
+              </tr>
+            ))
+          ) : (
           <tr>
             <td colSpan={columns.length} className="px-4 py-10 text-center">
               <div className="max-w-md mx-auto space-y-2">
@@ -269,6 +285,7 @@ export function DataTableFrame({
               </div>
             </td>
           </tr>
+          )}
         </tbody>
       </table>
     </div>

@@ -46,47 +46,79 @@ export const CLOUDFLARE_ENDPOINTS: EndpointContract[] = [
     area: 'TVMate',
     storage: 'D1 (providers, audit_logs)',
     auth: 'Public + Turnstile',
-    summary: 'Submit business details and authorization references. Always created in pending status.',
+    summary: 'Submit business details and authorization references. Always created in pending status. (Not built yet.)',
   },
   {
     method: 'POST',
     path: '/api/stream/auth/login',
     area: 'TVMate',
-    storage: 'D1 (providers, sessions)',
+    storage: 'D1 (users, sessions)',
     auth: 'Public + Turnstile',
-    summary: 'Authenticate approved provider accounts only and scope session to provider_id.',
+    summary: 'Issues the tvmate_session cookie the portal API already accepts. (Not built yet.)',
+  },
+  {
+    method: 'GET',
+    path: '/api/stream/packages',
+    area: 'TVMate',
+    storage: 'D1 (entitlement_packages, license_allocations)',
+    auth: 'Approved provider',
+    summary: 'Entitlement packages with remaining licensed activations.',
   },
   {
     method: 'POST',
     path: '/api/stream/tokens',
     area: 'TVMate',
-    storage: 'D1 (tokens, audit_logs)',
-    auth: 'Approved provider',
-    summary: 'Generate CSPRNG single-use tokens, store SHA-256 hash only, record audit entry.',
+    storage: 'D1 (activation_tokens, audit_logs)',
+    auth: 'Approved provider (API key or session)',
+    summary: 'Generate 1-100 CSPRNG single-use tokens. Hash-only storage, quota enforced by database triggers, raw tokens returned once.',
   },
   {
-    method: 'POST',
-    path: '/api/stream/tokens/redeem',
+    method: 'GET',
+    path: '/api/stream/tokens',
     area: 'TVMate',
-    storage: 'D1 atomic UPDATE',
-    auth: 'Authorized integration',
-    summary: 'Atomic conditional UPDATE ensures a token can never be redeemed twice under concurrency.',
+    storage: 'D1 (activation_tokens)',
+    auth: 'Owning provider',
+    summary: 'Token history with live status, filtered by the authenticated provider_id.',
   },
   {
     method: 'DELETE',
     path: '/api/stream/tokens/:id',
     area: 'TVMate',
-    storage: 'D1 (tokens, audit_logs)',
+    storage: 'D1 (activation_tokens, audit_logs)',
     auth: 'Owning provider',
-    summary: 'Revoke unused token owned by caller provider_id and write immutable audit record.',
+    summary: 'Revoke an unused token owned by the caller and write an audit record. Revoked tokens never reactivate.',
+  },
+  {
+    method: 'POST',
+    path: '/v1/invitations/redeem',
+    area: 'TVMate',
+    storage: 'D1 atomic batch',
+    auth: 'Signed app install',
+    summary: 'The only call that consumes a token: user-confirmed, idempotent, atomic, queues a signed provider webhook.',
+  },
+  {
+    method: 'POST',
+    path: '/api/stream/connections/:id/provision',
+    area: 'TVMate',
+    storage: 'D1 (connections, entitlements)',
+    auth: 'Provider API key + event id',
+    summary: 'Provider callback that delivers the real service configuration (encrypted at rest) or reports failure.',
+  },
+  {
+    method: 'POST',
+    path: '/api/stream/connections/:id/status',
+    area: 'TVMate',
+    storage: 'D1 (connections, entitlements, audit_logs)',
+    auth: 'Owning provider',
+    summary: 'Suspend, renew or revoke a customer connection.',
   },
   {
     method: 'GET',
     path: '/api/stream/customers',
     area: 'TVMate',
-    storage: 'D1 (customers)',
+    storage: 'D1 (connections)',
     auth: 'Owning provider',
-    summary: 'Return customer references strictly filtered by authenticated session provider_id.',
+    summary: 'Customer connections strictly filtered by the authenticated provider_id.',
   },
   {
     method: 'PATCH',
@@ -107,11 +139,11 @@ export const CLOUDFLARE_ENDPOINTS: EndpointContract[] = [
 ];
 
 export const ATOMIC_REDEMPTION_SQL = `UPDATE activation_tokens
-SET status = 'redeemed',
-    redeemed_at = ?1,
-    redeemed_customer_ref = ?2
-WHERE token_hash = ?3
-  AND status = 'unused'
-  AND expires_at > ?1;
--- Check meta.changes === 1 inside the Worker.
--- If 0, reject as invalid, expired, revoked, or already redeemed.`;
+   SET status = 'redeemed', redeemed_at = ?1,
+       redeemed_customer_ref = ?2, redemption_id = ?3
+ WHERE id = ?4 AND status = 'unused' AND expires_at > ?1;
+-- Same D1 batch (one transaction). Each following INSERT
+-- (redemption, connection, entitlement, webhook outbox)
+-- only runs if THIS statement set redemption_id = ?3.
+-- meta.changes === 0 means the token was already used,
+-- expired or revoked, so nothing else is written.`;
