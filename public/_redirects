@@ -1,1 +1,6 @@
-/* /index.html 200
+# Invitation links from providers are https://<this site>/i/<token>; the app handles them.
+/i/*  /play/i/:splat  302
+# The web app is a single-page app of its own: any path under /play/ that is not a file loads its shell.
+/play/*  /play/index.html  200
+# Everything else belongs to the site's own single-page app.
+/*  /index.html  200

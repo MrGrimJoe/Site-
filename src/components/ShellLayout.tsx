@@ -10,11 +10,12 @@ interface PublicLayoutProps {
   children: ReactNode;
 }
 
-const MAIN_NAV = [
+/** `href` items leave the site's router and load a separate page (the TVmate OP web app is its own app at /play/). */
+const MAIN_NAV: { label: string; to: string; href?: string }[] = [
   { label: 'Home', to: '/' },
   { label: 'Projects', to: '/projects' },
   { label: 'Newbaru', to: '/newbaru' },
-  { label: 'TVMate OP', to: '/tvmate' },
+  { label: 'TVMate OP', to: '/tvmate', href: '/play/' },
   { label: 'About', to: '/about' },
 ];
 
@@ -58,10 +59,12 @@ export function PublicLayout({
           >
             {MAIN_NAV.map((item) => {
               const active = isActive(item.to);
+              const Anchor = item.href ? 'a' : Link;
+              const target = item.href ? { href: item.href } : { to: item.to };
               return (
-                <Link
+                <Anchor
                   key={item.to}
-                  to={item.to}
+                  {...(target as { to: string })}
                   aria-current={active ? 'page' : undefined}
                   className={`whitespace-nowrap shrink-0 no-underline transition-colors duration-150 ${
                     active
@@ -70,7 +73,7 @@ export function PublicLayout({
                   }`}
                 >
                   {item.label}
-                </Link>
+                </Anchor>
               );
             })}
           </nav>
@@ -102,10 +105,12 @@ export function PublicLayout({
           >
             {MAIN_NAV.map((item) => {
               const active = isActive(item.to);
+              const Anchor = item.href ? 'a' : Link;
+              const target = item.href ? { href: item.href } : { to: item.to };
               return (
-                <Link
+                <Anchor
                   key={item.to}
-                  to={item.to}
+                  {...(target as { to: string })}
                   aria-current={active ? 'page' : undefined}
                   onClick={() => setMenuOpen(false)}
                   className={`flex items-center min-h-[44px] text-sm no-underline ${
@@ -113,7 +118,7 @@ export function PublicLayout({
                   }`}
                 >
                   {item.label}
-                </Link>
+                </Anchor>
               );
             })}
             <Link

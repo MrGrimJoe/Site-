@@ -18,9 +18,13 @@ export function TvmateLandingPage() {
           </p>
           <p className="text-[13.5px] text-ink-muted max-w-[62ch]">
             This portal is separate from the ordinary user&apos;s TVMate OP media player. Looking
-            for information about the player itself?{' '}
+            for the player itself?{' '}
+            <a href="/play/" className="text-accent underline underline-offset-4">
+              Open the TVMate OP web app
+            </a>{' '}
+            or read the{' '}
             <Link to="/projects/tvmate-op" className="text-accent underline underline-offset-4">
-              Open TVMate OP product page
+              product page
             </Link>
             .
           </p>
