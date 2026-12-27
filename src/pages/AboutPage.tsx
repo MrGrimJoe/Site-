@@ -125,9 +125,9 @@ export function AboutPage() {
             <Link to="/newbaru" className="text-ink-secondary hover:text-ink underline underline-offset-4">
               Newbaru app
             </Link>
-            <Link to="/tvmate" className="text-ink-secondary hover:text-ink underline underline-offset-4">
-              TVMate provider portal
-            </Link>
+            <a href="/play/" className="text-ink-secondary hover:text-ink underline underline-offset-4">
+              TVMate OP app
+            </a>
             <Link to="/download/toki" className="text-ink-secondary hover:text-ink underline underline-offset-4">
               Try TOKI
             </Link>

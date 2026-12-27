@@ -150,9 +150,9 @@ export function PublicLayout({
             <Link to="/newbaru" className="hover:text-ink no-underline">
               Newbaru
             </Link>
-            <Link to="/tvmate" className="hover:text-ink no-underline">
-              TVMate Portal
-            </Link>
+            <a href="/play/" className="hover:text-ink no-underline">
+              TVMate OP
+            </a>
             <Link to="/admin" className="hover:text-ink no-underline">
               Admin
             </Link>

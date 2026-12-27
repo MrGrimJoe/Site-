@@ -105,12 +105,12 @@ export function HomePage() {
                       </Link>
                     ) : null}
                     {product.slug === 'tvmate-op' ? (
-                      <Link
-                        to="/tvmate"
+                      <a
+                        href="/play/"
                         className="text-ink-secondary hover:text-ink underline underline-offset-4 whitespace-nowrap min-h-[36px] inline-flex items-center"
                       >
-                        Portal
-                      </Link>
+                        App
+                      </a>
                     ) : null}
                   </div>
                 </article>

@@ -342,7 +342,10 @@ export const PRODUCT_FAMILIES: ProductFamily[] = [
       'TVMate OP is a media player for authorized services only. It does not supply or advertise unauthorized media content.',
     hasUsersPage: true,
     hasDevelopersPage: true,
-    primaryAppLinks: [{ label: 'Provider portal', to: '/tvmate', variant: 'secondary' }],
+    primaryAppLinks: [
+      { label: 'Open TVMate OP', to: '/play/', variant: 'primary' },
+      { label: 'Provider portal', to: '/tvmate', variant: 'secondary' },
+    ],
     users: {
       problemSolved:
         'Unifies diverse authorized streaming protocols, playlists, and provider catalogs inside one browser-based, offline-capable player shell.',

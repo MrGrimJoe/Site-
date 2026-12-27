@@ -22,8 +22,8 @@ export function NotFoundPage({ attemptedPath }: { attemptedPath: string }) {
           <LinkButton to="/newbaru" variant="secondary">
             Newbaru
           </LinkButton>
-          <LinkButton to="/tvmate" variant="secondary">
-            TVMate OP Portal
+          <LinkButton to="/play/" variant="secondary">
+            TVMate OP app
           </LinkButton>
         </div>
         </div>
