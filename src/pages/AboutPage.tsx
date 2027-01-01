@@ -91,7 +91,7 @@ export function AboutPage() {
             </div>
             <div className="py-3.5 sm:pl-6 sm:border-l sm:border-border">
               <dt className="text-[12px] text-ink-muted">Hosting target</dt>
-              <dd className="text-ink mt-0.5">Cloudflare Pages (proposed: mibworks.pages.dev)</dd>
+              <dd className="text-ink mt-0.5">Cloudflare Pages (mib.pages.dev)</dd>
             </div>
           </dl>
         </section>

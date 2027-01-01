@@ -5,7 +5,7 @@
  */
 export const SITE_CONFIG = {
   brand: 'MIB Works',
-  hostingNote: 'Planned for Cloudflare Pages (proposed: mibworks.pages.dev, subject to availability).',
+  hostingNote: 'Hosted on Cloudflare Pages (mib.pages.dev).',
   developer: {
     name: 'MrMIB',
     githubHandle: 'MrGrimJoe',
