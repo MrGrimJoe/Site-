@@ -12,6 +12,7 @@ import { TokiDownloadPage } from './pages/downloads/TokiDownloadPage';
 import { NewbaruLanding } from './pages/newbaru/NewbaruLanding';
 import { NewbaruLoginPage, NewbaruRegisterPage } from './pages/newbaru/NewbaruAuth';
 import { NewbaruDashboard } from './pages/newbaru/NewbaruDashboard';
+import { NewbaruCliPage, NewbaruDownloadPage, NewbaruPackagePage } from './pages/newbaru/NewbaruRegistry';
 import { TvmateLandingPage } from './pages/stream/TvmateLanding';
 import { StreamLoginPage, StreamRegisterPage } from './pages/stream/StreamAuth';
 import { StreamPortal } from './pages/stream/StreamPortal';
@@ -59,6 +60,12 @@ function AppRoutes() {
       return <NewbaruRegisterPage />;
     case '/newbaru/dashboard':
       return <NewbaruDashboard />;
+    case '/newbaru/cli':
+      return <NewbaruCliPage />;
+    case '/newbaru/package':
+      return <NewbaruPackagePage />;
+    case '/newbaru/download':
+      return <NewbaruDownloadPage />;
     // Canonical TVMate OP provider portal routes
     case '/tvmate':
       return <TvmateLandingPage />;

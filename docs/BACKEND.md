@@ -70,3 +70,13 @@ No provider adapter is simulated. The only integration type is the signed webhoo
 ## Tests
 
 `npm test` runs the real SQL (triggers, transactions, `changes()`) through a D1-compatible harness on `node:sqlite`, including 15 concurrent redemptions of one token, quota races, tenant isolation, replay and tamper rejection, and the seed script. They do not replace a staging run against real D1: do one end-to-end redemption with the real app before launch.
+
+## Newbaru registry (`/api/newbaru/*`)
+
+Needs only the `DB` D1 binding; tables are created on the first request. Archives (5 MB max) are stored in D1, so there is no R2 bucket.
+
+Unsandboxed plugins are held for review. To approve (needs the `ADMIN_TASK_SECRET` secret):
+
+```
+curl -X POST https://<site>/api/newbaru/packages/<name>/<version>/review -H "Authorization: Bearer <ADMIN_TASK_SECRET>" -d '{"approve":true}'
+```

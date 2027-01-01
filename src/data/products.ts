@@ -93,7 +93,7 @@ export const PRODUCT_FAMILIES: ProductFamily[] = [
     hasDevelopersPage: true,
     primaryAppLinks: [
       { label: 'Open Newbaru app', to: '/newbaru', variant: 'primary' },
-      { label: 'Workspace shell', to: '/newbaru/dashboard', variant: 'secondary' },
+      { label: 'Packages', to: '/newbaru/dashboard', variant: 'secondary' },
     ],
     users: {
       problemSolved:

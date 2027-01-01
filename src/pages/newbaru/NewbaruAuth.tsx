@@ -1,19 +1,22 @@
 import { useState, type FormEvent } from 'react';
 import { PublicLayout } from '../../components/ShellLayout';
 import { Button, FieldWrapper, Notice, TextInput } from '../../components/UI';
-import { Link } from '../../lib/router';
+import { Link, useRouter } from '../../lib/router';
+import { api } from '../../lib/newbaruApi';
 import { isValidEmail, isValidHandle } from '../../lib/validation';
 
-interface AuthResult {
-  endpoint: string;
-  summary: string;
+/** Where to go after signing in: only Newbaru's own pages. */
+function nextPath(): string {
+  const next = new URLSearchParams(window.location.search).get('next') ?? '';
+  return next.startsWith('/newbaru/') ? next : '/newbaru/dashboard';
 }
 
 export function NewbaruLoginPage() {
+  const { navigate } = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [notice, setNotice] = useState<AuthResult | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -30,11 +33,9 @@ export function NewbaruLoginPage() {
       return;
     }
 
-    setNotice({
-      endpoint: 'POST /api/newbaru/auth/login',
-      summary:
-        'Client-side validation passed. No sign-in request was sent and no session was created because the Cloudflare Worker authentication endpoint and D1 database are not connected in this shell.',
-    });
+    api('auth/login', { method: 'POST', body: { email, password } })
+      .then(() => navigate(nextPath()))
+      .catch((err: Error) => setNotice(err.message));
   };
 
   return (
@@ -70,11 +71,6 @@ export function NewbaruLoginPage() {
             />
           </FieldWrapper>
 
-          <div className="border border-border bg-surface-subtle rounded-sm px-3 py-2.5 text-[12px] text-ink-secondary">
-            Bot protection slot: Cloudflare Turnstile challenge will be verified server-side before
-            credential checks once connected.
-          </div>
-
           <div className="pt-1 flex flex-col gap-3">
             <Button type="submit" variant="primary" className="w-full min-h-[40px]">
               Log in
@@ -83,9 +79,8 @@ export function NewbaruLoginPage() {
         </form>
 
         {notice ? (
-          <Notice title="Backend not connected" tone="warn">
-            <p>{notice.summary}</p>
-            <p className="font-mono text-[12px] text-ink">Target endpoint: {notice.endpoint}</p>
+          <Notice title="That did not work" tone="error">
+            <p>{notice}</p>
           </Notice>
         ) : null}
 
@@ -96,12 +91,6 @@ export function NewbaruLoginPage() {
               Register as a supporter
             </Link>
           </p>
-          <p>
-            Want to inspect the layout without signing in?{' '}
-            <Link to="/newbaru/dashboard" className="text-ink font-medium underline underline-offset-4">
-              Open workspace shell
-            </Link>
-          </p>
         </div>
       </div>
     </PublicLayout>
@@ -109,14 +98,14 @@ export function NewbaruLoginPage() {
 }
 
 export function NewbaruRegisterPage() {
+  const { navigate } = useRouter();
   const [displayName, setDisplayName] = useState('');
   const [handle, setHandle] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [focusArea, setFocusArea] = useState('libraries');
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [notice, setNotice] = useState<AuthResult | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -143,11 +132,9 @@ export function NewbaruRegisterPage() {
       return;
     }
 
-    setNotice({
-      endpoint: 'POST /api/newbaru/auth/register',
-      summary:
-        'Registration fields validated locally. No account was created because the Cloudflare Worker registration endpoint, Turnstile verification, and D1 users table are not connected yet.',
-    });
+    api('auth/register', { method: 'POST', body: { email, handle, displayName, password } })
+      .then(() => navigate(nextPath()))
+      .catch((err: Error) => setNotice(err.message));
   };
 
   return (
@@ -198,24 +185,6 @@ export function NewbaruRegisterPage() {
           </FieldWrapper>
 
           <FieldWrapper
-            id="nb-reg-focus"
-            label="Primary interest"
-            hint="Helps organize future workspace defaults."
-          >
-            <select
-              id="nb-reg-focus"
-              value={focusArea}
-              onChange={(e) => setFocusArea(e.target.value)}
-              className="w-full rounded-sm border border-border-strong bg-surface px-3 py-2 text-sm text-ink focus:border-accent focus:outline-none"
-            >
-              <option value="libraries">Libraries and reusable modules</option>
-              <option value="plugins">Plugins and extensions</option>
-              <option value="tooling">Developer tooling</option>
-              <option value="following">Following language development</option>
-            </select>
-          </FieldWrapper>
-
-          <FieldWrapper
             id="nb-reg-password"
             label="Password"
             hint="Minimum 10 characters. Stored only as a salted server-side hash when connected."
@@ -246,19 +215,14 @@ export function NewbaruRegisterPage() {
             />
           </FieldWrapper>
 
-          <div className="border border-border bg-surface-subtle rounded-sm px-3 py-2.5 text-[12px] text-ink-secondary">
-            Bot protection slot: Cloudflare Turnstile verification is required on live submission.
-          </div>
-
           <Button type="submit" variant="primary" className="w-full min-h-[40px]">
-            Validate registration
+            Create account
           </Button>
         </form>
 
         {notice ? (
-          <Notice title="Backend not connected" tone="warn">
-            <p>{notice.summary}</p>
-            <p className="font-mono text-[12px] text-ink">Target endpoint: {notice.endpoint}</p>
+          <Notice title="That did not work" tone="error">
+            <p>{notice}</p>
           </Notice>
         ) : null}
 

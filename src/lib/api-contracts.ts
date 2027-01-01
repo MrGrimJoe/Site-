@@ -26,7 +26,7 @@ export const CLOUDFLARE_ENDPOINTS: EndpointContract[] = [
   },
   {
     method: 'GET',
-    path: '/api/newbaru/registry/search',
+    path: '/api/newbaru/search',
     area: 'Newbaru',
     storage: 'D1 (packages)',
     auth: 'Session or Public',

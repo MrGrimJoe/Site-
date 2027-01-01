@@ -18,7 +18,7 @@ const ECOSYSTEM_COMPONENTS = [
   },
   {
     title: 'Beta registry workspace',
-    note: 'Planned supporter workspace for uploading libraries, plugins, and packages after review.',
+    note: 'Publish and version libraries, plugins, and packages with the nbaru CLI.',
   },
 ];
 
@@ -44,7 +44,10 @@ export function NewbaruLanding() {
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <LinkButton to="/newbaru/login" variant="primary">
+              <LinkButton to="/newbaru/download" variant="primary">
+                Download
+              </LinkButton>
+              <LinkButton to="/newbaru/login" variant="secondary">
                 Log in
               </LinkButton>
               <LinkButton to="/newbaru/register" variant="secondary">
@@ -54,7 +57,7 @@ export function NewbaruLanding() {
                 to="/newbaru/dashboard"
                 className="inline-flex items-center gap-1 px-2 py-2 text-[13px] font-medium text-ink-secondary hover:text-ink underline underline-offset-4 whitespace-nowrap"
               >
-                Workspace shell
+                Browse packages
                 <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
               </Link>
             </div>
@@ -79,7 +82,7 @@ export function NewbaruLanding() {
               <h2 className="text-[13px] font-semibold text-ink">Goals and beta status</h2>
               <p className="text-[13.5px] text-ink-secondary leading-relaxed">
                 Currently in beta. Priority is stabilizing core language tooling, installers, and
-                package structures before rolling out a full public package registry.
+                package structures while the package registry is in early use.
               </p>
             </div>
 
@@ -108,7 +111,7 @@ export function NewbaruLanding() {
               Ecosystem components
             </h2>
             <p className="text-[12px] text-ink-muted">
-              Full documentation and live registry will follow later
+              Registry is in beta
             </p>
           </div>
 
